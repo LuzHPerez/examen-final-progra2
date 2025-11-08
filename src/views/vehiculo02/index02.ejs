@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos de Cliente</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <a href="/vehiculo02/create02">Crear Vehiculo</a>
+    <h1>Lista de Vehiculos</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID Vehiculo</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% vehiculos.forEach (vehiculo => { %>
+                <tr>
+                    <td><%= vehiculo.ID_VEHICULO_02 %></td>
+                    <td><%= vehiculo.MARCA_02 %></td>
+                    <td><%= vehiculo.MODELO_02 %></td>
+                    <td><%= vehiculo.PRECIO_02 %></td>
+                    <td><%= vehiculo.CANTIDAD_02 %></td>
+                    <td><a href="/vehiculo02/<%= vehiculo.ID_VEHICULO_02 %>">Ver</a></td>
+                    <td><a href="/vehiculo02/<%= vehiculo.ID_VEHICULO_02 %>/edit">Editar</a></td>
+                    <form action="/vehiculo02/<%= vehiculo.ID_VEHICULO_02 %>?_method=DELETE" method="POST">
+                    <td><button type="submit" onclick="return confirm('Seguro que deseas eliminar?')">Eliminar</button></td>
+                </form>
+                </tr>
+            <% });%>
+        </tbody>
+    </table>
+</body>
+</html>

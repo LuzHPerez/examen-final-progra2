@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar clientes</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <form action="/vehiculo02/<%= vehiculo.ID_VEHICULO_02 %>?_method=PUT" method="POST">
+        <label for="marca">Marca:</label>
+        <input type="text" id="marca" name="marca" value="<%= vehiculo.MARCA_02 %>" required><br>
+
+        <label for="modelo">Modelo:</label>
+        <input type="text" id="modelo" name="modelo" value="<%= vehiculo.MODELO_02 %>" required><br>
+
+        <label for="precio">Precio:</label>
+        <input type="number" id="precio" name="precio" value="<%= vehiculo.PRECIO_02 %>" required><br>
+
+        <label for="cantidad">Cantidad:</label>
+        <input type="text" id="cantidad" name="cantidad" value="<%= vehiculo.CANTIDAD_02 %>" required><br>
+
+        <button type="submit">Actualizar Vehiculo</button>
+    </form>
+</body>
+</html>
